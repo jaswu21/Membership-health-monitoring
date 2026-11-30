@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>USCBC Member Watch</title>
+<style>
+:root{--navy:#002243;--gold:#E2AC56;--slate:#6C929E;--bg:#F5F6F7;--panel:#FFFFFF;--fg:#14202B;--muted:#5B6A76;--line:#D9DEE2;--ok:#2E7D55;--warn:#B7791F;--bad:#B83A2F;--soft:#EAF0F2;--newbg:#FFF4DC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A24;--panel:#15232F;--fg:#E8EDF1;--muted:#98A8B4;--line:#2A3B49;--ok:#5FBF8B;--warn:#E0A94A;--bad:#E8786C;--soft:#1C2D3A;--newbg:#2B2716;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A24;--panel:#15232F;--fg:#E8EDF1;--muted:#98A8B4;--line:#2A3B49;--ok:#5FBF8B;--warn:#E0A94A;--bad:#E8786C;--soft:#1C2D3A;--newbg:#2B2716;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 Arial,Helvetica,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+*{box-sizing:border-box}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.head{background:var(--navy);color:#fff;border-radius:8px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.kick{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#9AACB5;margin:0 0 6px}
+h1{font:900 26px/1.1 Georgia,serif;margin:0;letter-spacing:-.3px;color:#fff}h1 em{color:var(--gold)}
+.asof{font-size:12px;color:#C8D3DC}.asof b{color:#fff}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--gold)}
+h2{font:700 18px Georgia,serif;margin:0}
+.sub{font-size:13px;color:var(--muted);margin:2px 0 0}
+.note{font-size:12.5px;color:var(--muted);background:var(--soft);border-radius:8px;padding:10px 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.tile:hover{border-color:var(--slate)}.tile[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.tile .n{font:400 24px/1.1 Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+.tile .l{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px}
+.tile.statict{cursor:default}.tile.statict:hover{border-color:var(--line)}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ok)}.gold{color:var(--warn)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ctl input,.ctl select{flex:1 1 170px;max-width:270px}
+input,select,textarea{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0;width:100%}
+textarea{min-height:70px;resize:vertical;background:var(--bg)}
+.btn{font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--navy);border:1px solid var(--navy);border-radius:6px;padding:7px 16px;cursor:pointer}
+:root[data-theme="dark"] .btn{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--gold);color:#1a1200;border-color:var(--gold)}}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}.btn.sm{font-size:12px;padding:4px 10px}.btn:disabled{opacity:.6;cursor:default}
+.list{display:flex;flex-direction:column;gap:10px}
+.empty{font-size:13px;color:var(--muted);margin:0;padding:14px;border:1px dashed var(--line);border-radius:8px}
+.pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:20px;border:1.5px solid currentColor;white-space:nowrap}
+.p-bad{color:var(--bad)}.p-warn{color:var(--warn)}.p-ok{color:var(--ok)}.p-slate{color:var(--slate)}.p-na{color:var(--muted)}
+.newpill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:20px;background:var(--gold);color:#1a1200;white-space:nowrap}
+.digest{background:var(--newbg);border:1px solid var(--gold);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.drow{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;font-size:13px}
+.drow .who{font-weight:700;min-width:140px;max-width:200px}
+.drow .what{flex:1 1 260px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0}
+.card.unread{border-left:4px solid var(--gold)}
+.cbtn{all:unset;box-sizing:border-box;display:flex;gap:12px;width:100%;padding:12px 14px;cursor:pointer;min-width:0;align-items:flex-start}
+.cbtn:focus-visible,.sbtn:focus-visible,.tab:focus-visible{outline:2px solid var(--slate);outline-offset:-2px;border-radius:8px}
+.chev{flex:none;width:16px;color:var(--muted);font-size:12px;line-height:22px;transition:transform .15s}
+[aria-expanded="true"]>.chev{transform:rotate(90deg)}
+.cmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.co{font:700 17px/1.25 Georgia,serif;overflow-wrap:anywhere}
+.rep{font-size:12px;color:var(--muted)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.head1{font-size:13px;line-height:1.5;margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;color:var(--muted);background:var(--soft);border-radius:12px;padding:1px 9px}.chip b{color:var(--fg)}
+.body{border-top:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.view{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.vbox{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5}
+.vbox.act{border-left:3px solid var(--gold)}
+.lbl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.sec{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;cursor:pointer;background:var(--soft)}
+.sbtn .t{font-weight:700;font-size:13px;flex:1}.sbtn .c{font-size:11px;color:var(--muted)}.sbtn.zero{opacity:.6}
+.item{padding:11px 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.item.isnew{background:var(--newbg)}
+.itop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+.itop .d{margin-left:auto;font-variant-numeric:tabular-nums}
+.it{font-size:14px;font-weight:700;margin:0;line-height:1.35}.is{font-size:13px;margin:0}
+.why{font-size:12.5px;margin:0;padding:6px 9px;background:var(--soft);border-radius:6px}
+.isnew .why{background:var(--panel)}
+.irow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.src{font-size:12px;color:var(--fg);text-decoration:underline;text-underline-offset:2px}
+.none{padding:10px 12px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.form .wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.msg{font-size:12px;color:var(--muted)}
+.hist{font-size:12px;color:var(--muted);margin:2px 0 0;padding-left:16px}
+.mixrow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 34px;gap:10px;align-items:center;font-size:12.5px;margin-bottom:6px}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:var(--slate);border-radius:5px}
+.mixrow .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.wrapc{white-space:normal;min-width:160px}
+.foot{font-size:12px;color:var(--muted);line-height:1.6;max-width:86ch}.foot summary{cursor:pointer;font-weight:700;color:var(--fg)}
+@media (max-width:560px){h1{font-size:22px}.mixrow{grid-template-columns:110px 1fr 28px}}
+
+.sweepline{font-size:12px;color:#C8D3DC;margin:6px 0 0;max-width:62ch}
+.hbtn{font:inherit;font-size:12px;font-weight:700;color:#fff;background:transparent;border:1px solid #4b6479;border-radius:6px;padding:5px 12px;cursor:pointer}
+.hbtn:hover{border-color:var(--gold)}.hbtn:disabled{opacity:.6;cursor:default}
+.hright{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.hrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#name-box[hidden]{display:none}#name-box{display:flex;gap:6px;align-items:center}#name-box input{width:160px;background:#fff;color:#14202B}
+@media (max-width:560px){.hright{align-items:flex-start}.hrow{justify-content:flex-start}}
+</style></head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div><p class="kick">Membership team · account management · internal</p><h1>USCBC <em>Member Watch</em></h1>
+      <p class="sweepline" id="sweepline"></p></div>
+    <div class="hright">
+      <div class="asof">Last daily update <b id="asof">—</b></div>
+      <div class="hrow"><button class="hbtn" id="run-btn" type="button">Update now</button><button class="hbtn" id="name-btn" type="button">Set your name</button></div>
+      <div id="name-box" hidden><input id="name-in" type="text" maxlength="60" placeholder="Your name" aria-label="Your name"><button class="hbtn" id="name-save" type="button">Save</button></div>
+      <div class="asof" id="run-msg"></div>
+    </div>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-m" aria-selected="true" type="button">Members</button>
+    <button class="tab" role="tab" id="tab-q" aria-selected="false" type="button">Quarterly review</button>
+  </div>
+  <div id="loadnote" class="note" hidden></div>
+
+  <div id="view-m" class="wrap" style="gap:16px">
+    <div id="digest"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="ctl">
+      <input id="f-q" type="search" placeholder="Search company, contact or owner" aria-label="Search members">
+      <select id="f-risk" aria-label="Risk"><option value="">All risk ratings</option><option>High</option><option>Elevated</option><option>Watch</option><option>Stable</option><option>Not assessed</option></select>
+      <select id="f-sort" aria-label="Sort"><option value="new">Sort: new updates first</option><option value="risk">Sort: risk, highest first</option><option value="name">Sort: name</option><option value="renewal">Sort: renewal date</option></select>
+      <button class="btn ghost" id="expand" type="button">Expand all shown</button>
+      <button class="btn ghost" id="csv" type="button">Download CSV</button>
+      <button class="btn ghost" id="add-btn" type="button">Add member</button>
+    </div>
+    <div class="card" id="add-box" hidden style="padding:12px 14px"><div class="form">
+      <label>Company name<input id="a-name" type="text" placeholder="Company name"></label>
+      <label>Status<select id="a-status"></select></label>
+      <label>Account owner<input id="a-owner" type="text" placeholder="Optional"></label>
+    </div><div class="row" style="margin-top:10px"><button class="btn" id="a-save" type="button">Add to roster</button><span class="msg" id="a-msg"></span></div></div>
+    <div class="list" id="roster"></div>
+    <div><button class="btn ghost" id="more" type="button" hidden>Show more</button></div>
+  </div>
+
+  <div id="view-q" class="wrap" style="gap:16px" hidden>
+    <div><h2>Quarterly review</h2><p class="sub">Everything logged for the quarter, current and archived, so you can see trends before the quarterly update.</p></div>
+    <div class="ctl"><select id="q-sel" aria-label="Quarter"></select><button class="btn ghost" id="q-csv" type="button">Download the quarter's items</button></div>
+    <div id="q-body"></div>
+  </div>
+
+  <details class="foot">
+    <summary>How this page works, and how sources are checked</summary>
+    <p>Every morning the system searches the public web for each member, then checks every item before it appears. A source is accepted only if the link came from a real web search, the page opens, it mentions the company, and a second check confirms the page supports the item's title, summary and date. Items that fail are dropped, not shown. <b>✓ Source checked</b> means all of that passed. <b>Link from search</b> means the site blocks automatic reading (often a paywall), so the link is real search output but the page could not be read; open it to confirm. <b>Link no longer opens</b> means a later re-check found the page gone.</p>
+    <p>Items marked New were added since you last opened that member in this browser. After 45 days an item moves to that member's archive, and the Quarterly review uses current and archived items. Ratings and next steps are an automated reading of the items, not a USCBC finding. Status, owner, renewal date and notes are entered by the team and are never changed by the daily update.</p>
+    <p><b>Risk rating.</b> High: several retention signals or one severe one. Elevated: a credible signal deserving outreach soon. Watch: developing. Stable: nothing bearing on the relationship. Not assessed: not researched yet.</p>
+  </details>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
